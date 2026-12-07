@@ -1,0 +1,109 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GenerateReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_Register" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_RunStart" Type="InArgument(x:String)" />
+    <x:Property Name="out_ReportPath" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>GenerateReport_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GenerateReport" sap:VirtualizedContainerService.HintSize="449.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim total As Integer = 0&#xA;Dim processed As Integer = 0&#xA;Dim review As Integer = 0&#xA;Dim rejected As Integer = 0&#xA;Dim duplicates As Integer = 0&#xA;Dim failed As Integer = 0&#xA;Dim detail As New System.Text.StringBuilder()&#xA;&#xA;' Count only the rows written during this run (ProcessedAt is &quot;yyyy-MM-dd HH:mm:ss&quot;, so text comparison works)&#xA;For Each r As System.Data.DataRow In register.Rows&#xA;    Dim stamp As String = r(&quot;ProcessedAt&quot;).ToString()&#xA;    If String.CompareOrdinal(stamp, startText) &gt;= 0 Then&#xA;        total += 1&#xA;        Dim st As String = r(&quot;Status&quot;).ToString().Trim()&#xA;        If st = &quot;PROCESSED&quot; Then processed += 1&#xA;        If st = &quot;REVIEW&quot; Then review += 1&#xA;        If st = &quot;REJECTED&quot; Then rejected += 1&#xA;        If st = &quot;DUPLICATE&quot; Then duplicates += 1&#xA;        If st = &quot;FAILED&quot; Then failed += 1&#xA;        detail.AppendLine(stamp &amp; &quot; | &quot; &amp; r(&quot;FileName&quot;).ToString() &amp; &quot; | &quot; &amp; st &amp; &quot; | &quot; &amp; r(&quot;Reason&quot;).ToString())&#xA;    End If&#xA;Next&#xA;&#xA;Dim finished As DateTime = DateTime.Now&#xA;Dim report As New System.Text.StringBuilder()&#xA;report.AppendLine(&quot;INTELLIGENT INVOICE PROCESSING - RUN SUMMARY&quot;)&#xA;report.AppendLine(&quot;==========================================&quot;)&#xA;report.AppendLine(&quot;Run started             : &quot; &amp; startText)&#xA;report.AppendLine(&quot;Run finished            : &quot; &amp; finished.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))&#xA;report.AppendLine(&quot;&quot;)&#xA;report.AppendLine(&quot;Total invoices received : &quot; &amp; total.ToString())&#xA;report.AppendLine(&quot;Successfully processed  : &quot; &amp; processed.ToString())&#xA;report.AppendLine(&quot;Rejected                : &quot; &amp; rejected.ToString())&#xA;report.AppendLine(&quot;Requiring human review  : &quot; &amp; review.ToString())&#xA;report.AppendLine(&quot;Duplicates              : &quot; &amp; duplicates.ToString())&#xA;report.AppendLine(&quot;Processing failures     : &quot; &amp; failed.ToString())&#xA;report.AppendLine(&quot;&quot;)&#xA;report.AppendLine(&quot;DETAIL (processed at | file | status | reason)&quot;)&#xA;report.AppendLine(&quot;----------------------------------------------&quot;)&#xA;report.Append(detail.ToString())&#xA;&#xA;Dim dir As String = System.IO.Path.Combine(System.Environment.CurrentDirectory, cfg(&quot;ReportsFolder&quot;))&#xA;System.IO.Directory.CreateDirectory(dir)&#xA;reportPath = System.IO.Path.Combine(dir, &quot;ProcessingSummary_&quot; &amp; finished.ToString(&quot;yyyyMMdd_HHmmss&quot;) &amp; &quot;.txt&quot;)&#xA;System.IO.File.WriteAllText(reportPath, report.ToString(), System.Text.Encoding.UTF8)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="449.6,392" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="cfg">[in_Config]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="register">[in_Register]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="startText">[in_RunStart]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="reportPath">[out_ReportPath]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

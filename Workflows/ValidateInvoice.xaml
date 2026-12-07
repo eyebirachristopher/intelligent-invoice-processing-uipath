@@ -1,0 +1,139 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateInvoice" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Register" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Suppliers" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="out_Reason" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Status" Type="OutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_Fields" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ValidateInvoice_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ValidateInvoice" sap:VirtualizedContainerService.HintSize="449.6,816" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="invReason" />
+      <Variable x:TypeArguments="x:String" Name="invStatus" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim reasons As New System.Collections.Generic.List(Of String)&#xA;Dim status As String = &quot;PROCESSED&quot;&#xA;Dim ci As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim stage As String = &quot;start&quot;&#xA;&#xA;Try&#xA;    stage = &quot;rule 1: required fields&quot;&#xA;    For Each f As String In cfg(&quot;RequiredFields&quot;).Split(&quot;;&quot;c)&#xA;        If Not invFields.ContainsKey(f) OrElse invFields(f).Trim() = &quot;&quot; Then&#xA;            reasons.Add(&quot;Missing required field: &quot; &amp; f)&#xA;            If status = &quot;PROCESSED&quot; Then status = &quot;REVIEW&quot;&#xA;        End If&#xA;    Next&#xA;&#xA;    stage = &quot;rule 2: amounts&quot;&#xA;    Dim amounts As New System.Collections.Generic.Dictionary(Of String, Decimal)&#xA;    For Each amt As String In New String() {&quot;Subtotal&quot;, &quot;TaxAmount&quot;, &quot;TotalAmount&quot;}&#xA;        Dim v As String = &quot;&quot;&#xA;        If invFields.ContainsKey(amt) AndAlso invFields(amt) IsNot Nothing Then v = invFields(amt).Trim()&#xA;        If v &lt;&gt; &quot;&quot; Then&#xA;            Dim num As Decimal&#xA;            If Decimal.TryParse(v, System.Globalization.NumberStyles.Number, ci, num) AndAlso num &gt;= 0 Then&#xA;                amounts(amt) = num&#xA;            Else&#xA;                reasons.Add(&quot;Invalid amount in &quot; &amp; amt &amp; &quot;: &quot; &amp; v)&#xA;                status = &quot;REJECTED&quot;&#xA;            End If&#xA;        End If&#xA;    Next&#xA;&#xA;    stage = &quot;rule 3: total check&quot;&#xA;    If amounts.Count = 3 Then&#xA;        Dim tol As Decimal = 0.01D&#xA;        Dim tolTmp As Decimal&#xA;        If cfg.ContainsKey(&quot;AmountTolerance&quot;) AndAlso Decimal.TryParse(cfg(&quot;AmountTolerance&quot;), System.Globalization.NumberStyles.Number, ci, tolTmp) Then&#xA;            tol = tolTmp&#xA;        End If&#xA;        Dim expected As Decimal = amounts(&quot;Subtotal&quot;) + amounts(&quot;TaxAmount&quot;)&#xA;        If Math.Abs(expected - amounts(&quot;TotalAmount&quot;)) &gt; tol Then&#xA;            reasons.Add(&quot;Total does not equal Subtotal + Tax (expected &quot; &amp; expected.ToString(&quot;0.00&quot;, ci) &amp; &quot;)&quot;)&#xA;            If status = &quot;PROCESSED&quot; Then status = &quot;REVIEW&quot;&#xA;        End If&#xA;    End If&#xA;&#xA;    stage = &quot;rule 4: dates&quot;&#xA;    Dim maxAge As Integer = 365&#xA;    Dim maxFuture As Integer = 7&#xA;    Dim intTmp As Integer&#xA;    If cfg.ContainsKey(&quot;MaxInvoiceAgeDays&quot;) AndAlso Integer.TryParse(cfg(&quot;MaxInvoiceAgeDays&quot;), intTmp) Then maxAge = intTmp&#xA;    If cfg.ContainsKey(&quot;MaxFutureDays&quot;) AndAlso Integer.TryParse(cfg(&quot;MaxFutureDays&quot;), intTmp) Then maxFuture = intTmp&#xA;&#xA;    Dim invDate As DateTime&#xA;    Dim dueDate As DateTime&#xA;    Dim invOk As Boolean = False&#xA;    Dim dueOk As Boolean = False&#xA;    Dim invText As String = &quot;&quot;&#xA;    Dim dueText As String = &quot;&quot;&#xA;    If invFields.ContainsKey(&quot;InvoiceDate&quot;) Then invText = invFields(&quot;InvoiceDate&quot;).Trim()&#xA;    If invFields.ContainsKey(&quot;DueDate&quot;) Then dueText = invFields(&quot;DueDate&quot;).Trim()&#xA;&#xA;    If invText &lt;&gt; &quot;&quot; Then&#xA;        invOk = DateTime.TryParseExact(invText, &quot;yyyy-MM-dd&quot;, ci, System.Globalization.DateTimeStyles.None, invDate)&#xA;        If Not invOk Then&#xA;            reasons.Add(&quot;Invalid invoice date: &quot; &amp; invText)&#xA;            status = &quot;REJECTED&quot;&#xA;        ElseIf invDate &lt; DateTime.Today.AddDays(-maxAge) Then&#xA;            reasons.Add(&quot;Invoice date is older than &quot; &amp; maxAge.ToString() &amp; &quot; days: &quot; &amp; invText)&#xA;            status = &quot;REJECTED&quot;&#xA;        ElseIf invDate &gt; DateTime.Today.AddDays(maxFuture) Then&#xA;            reasons.Add(&quot;Invoice date is in the future: &quot; &amp; invText)&#xA;            status = &quot;REJECTED&quot;&#xA;        End If&#xA;    End If&#xA;&#xA;    If dueText &lt;&gt; &quot;&quot; Then&#xA;        dueOk = DateTime.TryParseExact(dueText, &quot;yyyy-MM-dd&quot;, ci, System.Globalization.DateTimeStyles.None, dueDate)&#xA;        If Not dueOk Then&#xA;            reasons.Add(&quot;Invalid due date: &quot; &amp; dueText)&#xA;            status = &quot;REJECTED&quot;&#xA;        End If&#xA;    End If&#xA;&#xA;    If invOk AndAlso dueOk AndAlso dueDate &lt; invDate Then&#xA;        reasons.Add(&quot;Due date is earlier than invoice date&quot;)&#xA;        status = &quot;REJECTED&quot;&#xA;    End If&#xA;&#xA;    stage = &quot;rule 5: supplier&quot;&#xA;    Dim supName As String = &quot;&quot;&#xA;    Dim supTax As String = &quot;&quot;&#xA;    If invFields.ContainsKey(&quot;SupplierName&quot;) Then supName = invFields(&quot;SupplierName&quot;).Trim()&#xA;    If invFields.ContainsKey(&quot;TaxID&quot;) Then supTax = invFields(&quot;TaxID&quot;).Trim()&#xA;&#xA;    If supName &lt;&gt; &quot;&quot; Then&#xA;        Dim found As Boolean = False&#xA;        For Each r As System.Data.DataRow In suppliers.Rows&#xA;            If r(&quot;SupplierName&quot;).ToString().Trim().Equals(supName, StringComparison.OrdinalIgnoreCase) Then&#xA;                found = True&#xA;                Dim refTax As String = r(&quot;TaxID&quot;).ToString().Trim()&#xA;                If supTax &lt;&gt; &quot;&quot; AndAlso Not refTax.Equals(supTax, StringComparison.OrdinalIgnoreCase) Then&#xA;                    reasons.Add(&quot;Tax ID &quot; &amp; supTax &amp; &quot; does not match reference data for &quot; &amp; supName &amp; &quot; (expected &quot; &amp; refTax &amp; &quot;)&quot;)&#xA;                    If status = &quot;PROCESSED&quot; Then status = &quot;REVIEW&quot;&#xA;                End If&#xA;                Exit For&#xA;            End If&#xA;        Next&#xA;        If Not found Then&#xA;            reasons.Add(&quot;Supplier not found in reference data: &quot; &amp; supName)&#xA;            If status = &quot;PROCESSED&quot; Then status = &quot;REVIEW&quot;&#xA;        End If&#xA;    End If&#xA;&#xA;Catch ex As Exception&#xA;    reasons.Add(&quot;Unexpected validation error at [&quot; &amp; stage &amp; &quot;]: &quot; &amp; ex.GetType().Name &amp; &quot; - &quot; &amp; ex.Message)&#xA;    status = &quot;FAILED&quot;&#xA;End Try&#xA;&#xA;resultStatus = status&#xA;resultReason = String.Join(&quot;; &quot;, reasons)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="449.6,400.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="invFields">[in_Fields]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="cfg">[in_Config]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="resultStatus">[out_Status]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="resultReason">[out_Reason]</OutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="suppliers">[in_Suppliers]</InArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim reasons As New System.Collections.Generic.List(Of String)&#xA;If curReason &lt;&gt; &quot;&quot; Then reasons.Add(curReason)&#xA;Dim status As String = curStatus&#xA;Dim supName As String = &quot;&quot;&#xA;Dim dupNum As String = &quot;&quot;&#xA;If invFields.ContainsKey(&quot;SupplierName&quot;) Then supName = invFields(&quot;SupplierName&quot;).Trim()&#xA;If invFields.ContainsKey(&quot;InvoiceNumber&quot;) Then dupNum = invFields(&quot;InvoiceNumber&quot;).Trim()&#xA;&#xA;Try&#xA;    If status &lt;&gt; &quot;FAILED&quot; AndAlso supName &lt;&gt; &quot;&quot; AndAlso dupNum &lt;&gt; &quot;&quot; Then&#xA;        For Each rr As System.Data.DataRow In register.Rows&#xA;            Dim st As String = rr(&quot;Status&quot;).ToString().Trim()&#xA;            If st = &quot;PROCESSED&quot; OrElse st = &quot;REVIEW&quot; Then&#xA;                Dim sameSup As Boolean = rr(&quot;SupplierName&quot;).ToString().Trim().Equals(supName, StringComparison.OrdinalIgnoreCase)&#xA;                Dim sameNum As Boolean = rr(&quot;InvoiceNumber&quot;).ToString().Trim().Equals(dupNum, StringComparison.OrdinalIgnoreCase)&#xA;                If sameSup AndAlso sameNum Then&#xA;                    reasons.Add(&quot;Duplicate of invoice &quot; &amp; dupNum &amp; &quot; from &quot; &amp; supName &amp; &quot; already registered (&quot; &amp; rr(&quot;FileName&quot;).ToString() &amp; &quot;)&quot;)&#xA;                    status = &quot;DUPLICATE&quot;&#xA;                    Exit For&#xA;                End If&#xA;            End If&#xA;        Next&#xA;    End If&#xA;Catch ex As Exception&#xA;    reasons.Add(&quot;Unexpected validation error at [rule 6: duplicates]: &quot; &amp; ex.GetType().Name &amp; &quot; - &quot; &amp; ex.Message)&#xA;    status = &quot;FAILED&quot;&#xA;End Try&#xA;&#xA;finalStatus = status&#xA;finalReason = String.Join(&quot;; &quot;, reasons)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="449.6,392" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="invFields">[in_Fields]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="register">[in_Register]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="curStatus">[out_Status]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="curReason">[out_Reason]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="finalStatus">[out_Status]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="finalReason">[out_Reason]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

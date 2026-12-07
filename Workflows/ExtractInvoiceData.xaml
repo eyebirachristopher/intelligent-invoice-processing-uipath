@@ -1,0 +1,152 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtractInvoiceData" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_Fields" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="out_RawText" Type="OutArgument(x:String)" />
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ExtractInvoiceData_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.PDF.Activities.PDF</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExtractInvoiceData" sap:VirtualizedContainerService.HintSize="449.6,402.8566666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_Fields]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:ReadPDFText PreserveFormatting="{x:Null}" ResourceFile="{x:Null}" DisplayName="Read PDF Text" FileName="[in_FilePath]" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All" Text="[out_RawText]">
+      <ui:ReadPDFText.Item>
+        <upap:ItemArgument x:TypeArguments="upr:IResource" ResourceFile="{x:Null}" FileName="[in_FilePath]" />
+      </ui:ReadPDFText.Item>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ReadPDFText>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Read &quot; &amp; out_RawText.Length.ToString &amp; &quot; characters from &quot; &amp; System.IO.Path.GetFileName(in_FilePath)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <ui:InvokeCode Code="Dim ci As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#xA;Dim opts As System.Text.RegularExpressions.RegexOptions = System.Text.RegularExpressions.RegexOptions.IgnoreCase Or System.Text.RegularExpressions.RegexOptions.Multiline&#xA;&#xA;' Tries each pattern in order; returns group 1 of the first match, or &quot;&quot; if none match&#xA;Dim grab As Func(Of String(), String) = Function(patterns As String()) As String&#xA;    For Each p As String In patterns&#xA;        Dim m As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(rawText, p, opts)&#xA;        If m.Success AndAlso m.Groups(1).Value.Trim() &lt;&gt; &quot;&quot; Then&#xA;            Return m.Groups(1).Value.Trim()&#xA;        End If&#xA;    Next&#xA;    Return &quot;&quot;&#xA;End Function&#xA;&#xA;' Converts known date formats to yyyy-MM-dd; leaves unrecognised text unchanged so validation can flag it&#xA;Dim normDate As Func(Of String, String) = Function(s As String) As String&#xA;    If s = &quot;&quot; Then Return &quot;&quot;&#xA;    Dim d As DateTime&#xA;    Dim formats As String() = New String() {&quot;yyyy-MM-dd&quot;, &quot;dd MMM yyyy&quot;, &quot;d MMM yyyy&quot;, &quot;dd/MM/yyyy&quot;}&#xA;    If DateTime.TryParseExact(s, formats, ci, System.Globalization.DateTimeStyles.None, d) Then&#xA;        Return d.ToString(&quot;yyyy-MM-dd&quot;, ci)&#xA;    End If&#xA;    Return s&#xA;End Function&#xA;&#xA;fields(&quot;InvoiceNumber&quot;) = grab(New String() {&quot;\bInvoice[ \t]+(?:Number|No\b)[:.]?[ \t]*([A-Za-z0-9][A-Za-z0-9\-/]*)&quot;})&#xA;&#xA;fields(&quot;SupplierName&quot;) = grab(New String() {&quot;^[ \t]*Supplier[ \t]*:[ \t]*([^\r\n]+)&quot;, &quot;^[ \t]*TAX[ \t]+INVOICE[ \t]*\r?\n[ \t]*(?!Invoice\b)([^\r\n]+)&quot;})&#xA;&#xA;fields(&quot;TaxID&quot;) = grab(New String() {&quot;\b(?:Tax[ \t]*ID|TIN)[ \t]*:[ \t]*([A-Za-z0-9\-]+)&quot;})&#xA;&#xA;fields(&quot;InvoiceDate&quot;) = normDate(grab(New String() {&quot;\b(?:Invoice[ \t]+Date|Date[ \t]+of[ \t]+Issue)[ \t]*:?[ \t]*([^\r\n]+)&quot;}))&#xA;&#xA;fields(&quot;DueDate&quot;) = normDate(grab(New String() {&quot;\b(?:Due[ \t]+Date|Payment[ \t]+due[ \t]+by|Due[ \t]+by)[ \t]*:?[ \t]*([^\r\n]+)&quot;}))&#xA;&#xA;fields(&quot;PONumber&quot;) = grab(New String() {&quot;\b(?:PO[ \t]+Number|PO[ \t]+ref)[ \t]*:[ \t]*([A-Za-z0-9\-/]+)&quot;})&#xA;&#xA;fields(&quot;Subtotal&quot;) = grab(New String() {&quot;^[ \t]*(?:Subtotal|Net[ \t]+amount)[ \t]*:?[ \t]*(?:[A-Z]{3}[ \t]+)?([0-9][0-9,]*\.?[0-9]*)&quot;}).Replace(&quot;,&quot;, &quot;&quot;)&#xA;&#xA;fields(&quot;TaxAmount&quot;) = grab(New String() {&quot;^[ \t]*Tax[ \t]*:[ \t]*([0-9][0-9,]*\.?[0-9]*)&quot;, &quot;^[ \t]*VAT[ \t]*\([^)]*\)[ \t]*(?:[A-Z]{3}[ \t]+)?([0-9][0-9,]*\.?[0-9]*)&quot;}).Replace(&quot;,&quot;, &quot;&quot;)&#xA;&#xA;fields(&quot;TotalAmount&quot;) = grab(New String() {&quot;^[ \t]*(?:Total|Amount[ \t]+Due)[ \t]*:?[ \t]*(?:[A-Z]{3}[ \t]+)?([0-9][0-9,]*\.?[0-9]*)&quot;}).Replace(&quot;,&quot;, &quot;&quot;)&#xA;&#xA;fields(&quot;Currency&quot;) = grab(New String() {&quot;^[ \t]*Currency[ \t]*:[ \t]*([A-Z]{3})\b&quot;, &quot;^[ \t]*Amount[ \t]+Due[ \t]+([A-Z]{3})\b&quot;}).ToUpper()" ContinueOnError="False" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="449.6,48" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="rawText">[out_RawText]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="fields">[out_Fields]</InArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

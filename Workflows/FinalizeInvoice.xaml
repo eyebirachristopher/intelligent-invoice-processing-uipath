@@ -1,0 +1,115 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="FinalizeInvoice" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_Destination" Type="OutArgument(x:String)" />
+    <x:Property Name="in_Register" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Reason" Type="InArgument(x:String)" />
+    <x:Property Name="in_Status" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_Fields" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>FinalizeInvoice_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="FinalizeInvoice" sap:VirtualizedContainerService.HintSize="449.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Choose the destination folder from the status (folder names come from Config.xlsx)&#xA;Dim folderKey As String&#xA;Select Case status&#xA;    Case &quot;PROCESSED&quot;&#xA;        folderKey = &quot;ProcessedFolder&quot;&#xA;    Case &quot;REVIEW&quot;&#xA;        folderKey = &quot;ReviewFolder&quot;&#xA;    Case Else&#xA;        folderKey = &quot;RejectedFolder&quot;   ' REJECTED, DUPLICATE and FAILED&#xA;End Select&#xA;&#xA;' Move the file, unless it has already been moved&#xA;Dim fileName As String = System.IO.Path.GetFileName(filePath)&#xA;Dim fileStillThere As Boolean = System.IO.File.Exists(filePath)&#xA;destination = &quot;&quot;&#xA;If fileStillThere Then&#xA;    Dim destDir As String = System.IO.Path.Combine(System.Environment.CurrentDirectory, cfg(folderKey))&#xA;    System.IO.Directory.CreateDirectory(destDir)&#xA;    Dim destPath As String = System.IO.Path.Combine(destDir, fileName)&#xA;    If System.IO.File.Exists(destPath) Then&#xA;        ' never overwrite an existing file: add a timestamp to the new name&#xA;        destPath = System.IO.Path.Combine(destDir, System.IO.Path.GetFileNameWithoutExtension(filePath) &amp; &quot;_&quot; &amp; DateTime.Now.ToString(&quot;yyyyMMddHHmmss&quot;) &amp; System.IO.Path.GetExtension(filePath))&#xA;    End If&#xA;    System.IO.File.Move(filePath, destPath)&#xA;    destination = destPath&#xA;End If&#xA;&#xA;' If the file was already moved and is already in the register, do not add a second row&#xA;Dim alreadyRecorded As Boolean = False&#xA;If Not fileStillThere Then&#xA;    For Each er As System.Data.DataRow In register.Rows&#xA;        If er(&quot;FileName&quot;).ToString() = fileName Then alreadyRecorded = True&#xA;    Next&#xA;End If&#xA;&#xA;If Not alreadyRecorded Then&#xA;    Dim newRow As System.Data.DataRow = register.NewRow()&#xA;    newRow(&quot;ProcessedAt&quot;) = DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)&#xA;    newRow(&quot;FileName&quot;) = fileName&#xA;    For Each k As String In New String() {&quot;InvoiceNumber&quot;, &quot;SupplierName&quot;, &quot;TaxID&quot;, &quot;InvoiceDate&quot;, &quot;DueDate&quot;, &quot;Subtotal&quot;, &quot;TaxAmount&quot;, &quot;TotalAmount&quot;, &quot;Currency&quot;, &quot;PONumber&quot;}&#xA;        If invFields IsNot Nothing AndAlso invFields.ContainsKey(k) Then&#xA;            newRow(k) = invFields(k)&#xA;        Else&#xA;            newRow(k) = &quot;&quot;&#xA;        End If&#xA;    Next&#xA;    newRow(&quot;Status&quot;) = status&#xA;    newRow(&quot;Reason&quot;) = reason&#xA;    register.Rows.Add(newRow)&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="449.6,392" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="filePath">[in_FilePath]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="invFields">[in_Fields]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="cfg">[in_Config]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="status">[in_Status]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="reason">[in_Reason]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="register">[in_Register]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="destination">[out_Destination]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>
